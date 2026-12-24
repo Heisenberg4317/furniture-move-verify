@@ -1,0 +1,20 @@
+{
+  "title": "后门两侧的共线墙段",
+  "frame": "后墙沿横轴，门右短墙连接右墙",
+  "room_aspect_ratio": 1.5,
+  "room_fit": {
+    "threshold_deg": 12,
+    "measurements": {
+      "rear": {"interior_unit_normal": [-0.04738,-0.99888,0], "normal_confidence": "medium", "evidence_ids": ["lintel","rear-trim"]},
+      "right": {"interior_unit_normal": [-0.99227,-0.12411,0], "normal_confidence": "medium", "evidence_ids": ["right-trim"]}
+    },
+    "corner_pairs": [["rear","right"]],
+    "bounds": [0.05,0.05,0.95,0.95],
+    "walls": [
+      {"face":"rear", "span":[2,1,0.17], "label":"后墙"},
+      {"face":"rear", "span":[2,0.045,0], "label":"短墙", "confidence":"low"},
+      {"face":"right", "span":[1,0.12,1], "label":"右墙"}
+    ],
+    "openings":[{"span":[2,0.17,0.045],"label":"后门"}]
+  }
+}

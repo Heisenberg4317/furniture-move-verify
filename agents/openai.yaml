@@ -1,0 +1,4 @@
+interface:
+  display_name: "家具移动加权判别"
+  short_description: "核验家具位置与朝向，绘制估计顶视图，输出加权得分及中文原因"
+  default_prompt: "用 $furniture-move-verify 逐图审核，完整结果存文件，聊天只报汇总、异常和链接。"

@@ -1,0 +1,17 @@
+{
+  "title": "合成示例：估计家具布局",
+  "frame": "x 向右；y 向后；相对坐标，非实测尺寸",
+  "floor_polygon": [[0.05,0.05],[0.95,0.05],[0.95,0.95],[0.05,0.95]],
+  "boundary_segments": [
+    {"points": [[0.05,0.05],[0.05,0.95]], "observed": false},
+    {"points": [[0.05,0.95],[0.95,0.95],[0.95,0.05]], "observed": true}
+  ],
+  "objects": [
+    {"id":"sofa_01", "label":"沙发", "requested":true, "footprint":[[0.17,0.18],[0.65,0.18],[0.65,0.35],[0.17,0.35]], "estimated":true, "facing_degrees":90, "confidence":{"position":"medium","orientation":"high","identity":"high"}},
+    {"id":"table_01", "label":"茶几", "requested":true, "footprint":[[0.30,0.47],[0.57,0.47],[0.57,0.61],[0.30,0.61]], "estimated":true, "facing_degrees":null, "confidence":{"position":"medium","orientation":"unknown","identity":"high"}},
+    {"id":"chair_01", "label":"窗边椅", "requested":false, "footprint":[[0.15,0.73],[0.32,0.73],[0.32,0.88],[0.15,0.88]], "estimated":true, "facing_degrees":270, "confidence":{"position":"medium","orientation":"medium","identity":"high"}},
+    {"id":"cabinet_01", "label":"被遮挡的柜子（未知位置示例）", "requested":false, "footprint":[], "estimated":true, "facing_degrees":null, "confidence":{"position":"unknown","orientation":"unknown","identity":"low"}}
+  ],
+  "constraints": [{"label":"门口通道；宽度未实测", "polygon":[[0.76,0.05],[0.92,0.05],[0.92,0.84],[0.76,0.84]]}],
+  "notes": ["该图是格式演示，未对应真实图片。", "左侧边界为推测；未封闭未知前边界。"]
+}

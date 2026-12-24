@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "case_id": "synthetic-format-example",
+  "source_image": "source.png",
+  "generated_image": "candidate.png",
+  "prompt": "Move the sofa into the foreground facing the rear wall. Move the coffee table in front of the relocated sofa. Keep the window chair and leave the doorway usable.",
+  "provenance": {"synthetic_example": true, "note_zh": "仅用于演示输入格式，不是任何真实图片的审核结果。"},
+  "prompt_review": {"status": "valid", "reason_zh": "演示假设：两个目标区域有空间，指令不冲突。"},
+  "layout_review": {"source": "consistent", "generated": "consistent", "reason_zh": "演示假设：两张估计平面图与各自图片的可见关系一致。"},
+  "config": {"acceptance_profile": "weighted", "target_group_weight": 0.7, "weighted_threshold": 60},
+  "requested_objects": [
+    {
+      "id": "sofa_01", "name_zh": "沙发", "action": "move", "weight": 1,
+      "requirement_zh": "沙发移到前景，正面朝后墙。", "failure_modes": [],
+      "metrics": {
+        "position": {"status": "pass", "score": 1, "confidence": "high", "reason_zh": "演示：沙发在前景。", "evidence": ["candidate.png：前景沙发占地区域（演示引用）"]},
+        "orientation": {"status": "pass", "score": 1, "confidence": "high", "reason_zh": "演示：可见椅背朝镜头，正面朝后墙。", "evidence": ["candidate.png：沙发背面（演示引用）"]},
+        "identity": {"status": "pass", "score": 1, "confidence": "high", "reason_zh": "演示：扶手和座位数量对应原沙发。", "evidence": ["source.png 与 candidate.png：沙发结构（演示引用）"]}
+      }
+    },
+    {
+      "id": "table_01", "name_zh": "茶几", "action": "move", "weight": 1,
+      "requirement_zh": "茶几移到新沙发前方。", "failure_modes": [],
+      "metrics": {
+        "position": {"status": "pass", "score": 1, "confidence": "high", "reason_zh": "演示：茶几位于新沙发前方。", "evidence": ["candidate.png：沙发前茶几（演示引用）"]},
+        "orientation": {"status": "not_applicable", "score": null, "confidence": "unknown", "reason_zh": "该指令未指定茶几朝向。", "evidence": []},
+        "identity": {"status": "pass", "score": 1, "confidence": "high", "reason_zh": "演示：茶几原样保留且没有复制。", "evidence": ["source.png 与 candidate.png：茶几及原位置（演示引用）"]}
+      }
+    }
+  ],
+  "unrequested_objects": [
+    {"id": "chair_01", "name_zh": "窗边椅", "weight": 1,
+     "preservation": {"status": "pass", "score": 1, "confidence": "high", "reason_zh": "演示：原椅仍在窗边。", "evidence": ["source.png 与 candidate.png：窗边椅（演示引用）"]}}
+  ],
+  "required_checks": [
+    {"id": "door_access", "requirement_zh": "保持门口可通行。",
+     "result": {"status": "pass", "score": 1, "confidence": "medium", "reason_zh": "演示：门口可见地面通道，未声称实测宽度。", "evidence": ["candidate.png：门口地面（演示引用）"]}}
+  ]
+}
